@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptAtlas | Design Prompt Research Prototype</title>
+  <meta name="description" content="A digital humanities research prototype for analyzing generative-AI prompts in conceptual design.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Research Prototype</p>
+      <h1>PromptAtlas</h1>
+    </div>
+    <nav aria-label="Utility links">
+      <a href="#method">Method</a>
+      <a href="#samples">Samples</a>
+      <a href="#export">Export</a>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="input-panel" aria-labelledby="prompt-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Design Prompt</p>
+          <h2 id="prompt-title">Analyze prompting as design language</h2>
+        </div>
+        <button class="ghost-button" id="clearButton" type="button">Clear</button>
+      </div>
+
+      <label class="input-label" for="promptInput">Prompt text</label>
+      <textarea id="promptInput" spellcheck="true">Design a lightweight pavilion made of mycelium panels, inspired by coral reefs, with natural ventilation and modular assembly for a coastal public park.</textarea>
+
+      <div class="toolbar">
+        <button id="analyzeButton" type="button">Analyze Prompt</button>
+        <button id="improveButton" class="secondary-button" type="button">Suggest Revision</button>
+        <button id="copyButton" class="secondary-button" type="button">Copy Report</button>
+      </div>
+
+      <div id="samples" class="sample-strip" aria-label="Sample prompts">
+        <button type="button" data-sample="mycelium">Mycelium Pavilion</button>
+        <button type="button" data-sample="heritage">Heritage Gallery</button>
+        <button type="button" data-sample="climate">Climate Classroom</button>
+        <button type="button" data-sample="ritual">Ritual Installation</button>
+      </div>
+    </section>
+
+    <section class="results-panel" aria-live="polite">
+      <div class="score-band">
+        <div>
+          <p class="eyebrow">Specificity Score</p>
+          <p class="score" id="scoreValue">0</p>
+        </div>
+        <div class="score-meter" aria-hidden="true">
+          <span id="scoreMeter"></span>
+        </div>
+      </div>
+
+      <div class="grid-results">
+        <article class="metric">
+          <span id="wordCount">0</span>
+          <p>words</p>
+        </article>
+        <article class="metric">
+          <span id="dimensionCount">0</span>
+          <p>design dimensions</p>
+        </article>
+        <article class="metric">
+          <span id="missingCount">0</span>
+          <p>missing cues</p>
+        </article>
+      </div>
+
+      <article class="analysis-card">
+        <h3>Detected Design Dimensions</h3>
+        <div id="dimensionList" class="dimension-list"></div>
+      </article>
+
+      <article class="analysis-card">
+        <h3>Prompt Map</h3>
+        <div id="promptMap" class="prompt-map"></div>
+      </article>
+
+      <article class="analysis-card">
+        <h3>Revision Suggestions</h3>
+        <ul id="suggestionList" class="suggestion-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <section id="method" class="method-section">
+    <div>
+      <p class="eyebrow">Research Framing</p>
+      <h2>What this prototype studies</h2>
+    </div>
+    <p>
+      PromptAtlas treats generative-AI prompts as an emerging design language. It supports early-stage
+      analysis of how designers describe material, form, sustainability, atmosphere, fabrication, site,
+      users, and creative references when working with AI tools.
+    </p>
+  </section>
+
+  <section id="export" class="export-section">
+    <div>
+      <p class="eyebrow">Research Output</p>
+      <h2>Report</h2>
+    </div>
+    <pre id="reportOutput"></pre>
+  </section>
+
+  <footer class="footer">
+    <p>PromptAtlas was created as an AI-assisted digital humanities prototype for studying prompting, generative AI, and conceptual design.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
